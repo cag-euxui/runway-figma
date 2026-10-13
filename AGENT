@@ -1,78 +1,126 @@
 ---
-name: runway-figma-agent
-description: Use the components, variables, styles, and tokens selected in Figma Agent Libraries to create or modify Changi Airport Group interfaces in accordance with the Runway Design Language System (DLS).
+name: runway-dls
+description: Create or modify Changi Airport Group screens and flows with the Runway Design Language System. Read each Runway library and its Instruction Packs, then build only with Runway components, variables, and styles. Use Product References for B2B and B2C look, not as a component source.
 ---
 
----
+# Runway Design Language System
 
-name: follow-design-guidelines
-description: Apply our product design guidelines whenever creating, modifying, reviewing, or critiquing UI.
------------------------------------------------------------------------------------------------------------
+Whenever you create, modify, review, or critique Changi Airport Group UI, follow the Runway Design Language System (DLS).
 
-# Design System Guidelines
+Runway is these Figma libraries. Open them directly. A selected Figma Agent library is not a substitute for reading these files.
 
-Whenever you create, modify, review, or critique UI, you MUST follow our design system guidelines.
+| Library | Use it for | File |
+| --- | --- | --- |
+| Foundational Library | Type, colour, spacing, radius | https://www.figma.com/design/cDA2bSn5HLpWVBKUoSDxhW/Foundational-Library |
+| Buttons | Buttons | https://www.figma.com/design/lfckSVpKS5I60UU5457r9B/Buttons |
+| Inputs & Selections | Fields, checkbox, radio, date, time, dropdown | https://www.figma.com/design/n9B5TReshJqpNLrR95HcBt/Inputs---Selections |
+| Iconography | Icons | https://www.figma.com/design/KGfkA7Yu0yBOdLTCa5fQwZ/Iconography |
+| Components | Navigation, cards, modal, tables, and other composed UI | https://www.figma.com/design/3su4ZawztoMfpioxXkgZP8/Components |
+| Product References | How a B2B or B2C product should look | https://www.figma.com/design/0Oa926CCRsE4LigsgNxm1D/Product-References |
 
-## Source of truth
+File keys: `cDA2bSn5HLpWVBKUoSDxhW`, `lfckSVpKS5I60UU5457r9B`, `n9B5TReshJqpNLrR95HcBt`, `KGfkA7Yu0yBOdLTCa5fQwZ`, `3su4ZawztoMfpioxXkgZP8`, `0Oa926CCRsE4LigsgNxm1D`.
 
-Our design guidelines are maintained here:
+An Instruction Pack is a frame whose name contains "Instruction Pack" on that library page. Read the pack before you use anything from that page. The pack states the rule. The component frames show the asset to place.
 
-[https://github.com/cag-euxui/runway-foundations/blob/2537c4d1f41c681093b70a64987022cac61fc0b4/SKILL.md]
+Build in the file the user gives you. Import from these libraries. Do not draw new screens inside the library files.
 
-[https://github.com/cag-euxui/runway-foundations/blob/2537c4d1f41c681093b70a64987022cac61fc0b4/runway-dls-extended-palette.md]
+Ignore other libraries that happen to be enabled, including Material 3, iOS and iPadOS, playground libraries, and any Runway file not listed above.
 
-[https://github.com/cag-euxui/runway-foundations/blob/2537c4d1f41c681093b70a64987022cac61fc0b4/runway-dls-usage-guide.md]
+## Before any design work
 
+1. Read the brief and decide the audience: B2B or B2C. Note the product, if named (Changi App, CA.com, iShopChangi, WeChat Mini Programme, or a B2B product).
+2. Open Product References and read the page that matches that audience.
+3. Open Foundational Library and read the Typography page, including its Instruction Pack and the type-token tables.
+4. Open the component library pages this flow needs, and read each Instruction Pack:
+   - Buttons → page `Finalised`
+   - Inputs & Selections → pages `Inputs V2`, `Checkbox + Radio`, and `Date Picker, TIme Picker, Dropdown`
+   - Iconography → page `FINALISED ICONS`
+   - Components → every page in that file
+5. Search those libraries for the components and variables the flow needs.
+6. If you cannot open a file or read a page, stop and say which file failed. Do not guess type, colour, spacing, or components.
 
-Before beginning design work:
+## How to open Runway
 
-1. Read the design guidelines from the source above.
-2. Treat those guidelines as the source of truth for design decisions.
-3. If the guidelines conflict with assumptions or generic design best practices, follow our guidelines.
-4. If you cannot access or read the guidelines, tell me before proceeding rather than guessing.
+**Inside Figma Agent:** enable the five Runway libraries and Product References. Open the pages named above and follow each Instruction Pack.
 
-## Figma design system
+**From any other agent:** open the same URLs through your Figma connection. Read the pages before you draw. Search only inside the Runway library that owns the asset.
 
-When a Figma library is connected:
+**Agents using a Figma connector:**
 
-1. Inspect available components, component properties, variables, styles, and patterns before creating new elements.
-2. Prefer existing design-system components over creating new components or drawing equivalent UI manually.
-3. Use existing variables and styles for color, typography, spacing, radius, effects, and other tokens whenever available.
-4. Respect component properties and variants rather than detaching or manually overriding components.
-5. Do not introduce new visual patterns when an equivalent pattern already exists in the design system.
+1. Start a Figma session on the file you are editing. Use the same session when you read the library files.
+2. List pages by requesting metadata with the file key and no node id. Then read the pages named above. Prefer design context so you get Instruction Pack text, not only layer names.
+3. Restrict component and variable search to the library that owns the asset. Pass that library only:
+   - Foundational Library `lk-abd29e3a0177d0c620e014fa30a7e15dc4c0d0be49491c2c41ad91b414662dee32a1c4f7a69b6745a5ae37fea4a2bfe129aedf51ade5a49d8726bbbc19c5e1e1`
+   - Buttons `lk-3122c92e2eb4a00a031f70d1d1b7e057b66299a1818b1a8fe300a4edf62c0bd2a495bdbbd19126b0193bcc1eb6b6cf63ddafec5a6622eafbb31bcafbc269ef6d`
+   - Inputs & Selections `lk-70e5c3aad136fc5d85ee868de3e2e085704c38c9f4192a8c926f250573f37c7f45556e9a0a8b82fd8006d8c9b43198d81432a9db853d515abaa6f07a1350bbf4`
+   - Iconography `lk-73bf2af3c69fbbe239e97ba970fc4d95c8dbbb89bb4e4935347c0a8a769bf641f94d14338f2c9bc22c1beabd7e7dc35683d57ee14159866451d7e84b5eb41aa1`
+   - Components `lk-37d5b3e0f7ad1dc9ddf7f057733089aacd318a46e56ec522e1882006b09a83310b9c30bf233b7d4f474f82d3bffe0211036d8e681e1d635f2d7bf68b4af2cffd`
+4. Each search entry is one asset type (`component`, `variable`, or `style`) and one name. Search the assets this screen needs.
+5. Read variable definitions on the Typography page when you need resolved type and colour values.
+6. An empty local-variable list in the target file does not mean Runway has no tokens. Search Foundational Library before you create a value.
+7. An empty page in the Components file does not mean that library has no components. Search the Components library.
 
-## Applying the guidelines
+## Foundations
 
-For every UI task:
+Take these from Foundational Library only.
 
-1. Understand the requested user flow and purpose.
-2. Review the relevant design guidelines.
-3. Identify relevant existing Figma components and variables.
-4. Build using those components and variables.
-5. Apply the documented layout, spacing, typography, color, interaction, content, and accessibility rules.
-6. Check the completed design against the guidelines before finishing.
+**Typography.** Apply the published text styles and Typography variables. Family is Lato (`Font/Font Family/Lato`). Sizes, weights, line heights, and letter spacing come from `Font/Font Size/*`, `Font/Font Weight/*`, `Font/Line Height/*`, and `Font/Letter Spacing/*`. Use the named styles on the Typography page, such as `H1 48/Bold`, `H6 20/Regular`, `Sub Heading 18/Bold`, `L Body Text 16/Regular`, `S Body Text 14/Regular`, `Small Text 12/Regular`, and `ALL CAPS/ALL CAPS HEADING`. Match size and weight to the role shown in the type tables.
 
-## Design-system gaps
+**Colour.** Bind fills, strokes, and text to Foundational Library colour variables and styles. The Typography page uses the Grey scale (`Grey/900`, `Grey/700`, `Grey/300`, `Grey/50`) and `Base/White`. Read the page and the variable definitions for the full set, including any semantic colours, and use those. When both a raw swatch and a semantic token exist, use the semantic token named in the Instruction Pack.
 
-If the requested design requires something that is not covered by the guidelines or existing components:
+**Spacing and radius.** Use the Layout collection: `Gap/spacing-*` for gaps and padding, and `Radius/radius-*` (`none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `full`) for corners. If the Foundational Library page documents columns, margins, or gutters, use that grid. If it does not, space the screen with `Gap/spacing-*` and say that a page grid is not published.
 
-* Do not silently invent a new design-system rule.
-* Use the closest established pattern where reasonable.
-* Clearly identify the gap.
-* Explain any new pattern or component you introduced.
+**Effects.** Use effect styles from Foundational Library when they exist.
+
+## Components
+
+Place linked instances. Set the published variant and component properties. Keep the instance linked.
+
+- **Buttons.** Use the published sets on `Finalised`: `Buttons/Text Semi-Rounded`, `Buttons/Text Full-Rounded`, `Buttons/Icon Semi-Rounded`, `Buttons/Icon Full-Rounded`, `Buttons/Destructive Semi-Rounded`, and `Buttons/Swipe`. Use `Buttons/CA/*` only for a Changi App surface.
+- **Inputs & Selections.** Use this library for input fields, validation, promo code, verification code, WYSIWYG, checkbox, radio, date picker, time picker, and dropdown. Read the Instruction Pack on the page that contains the control, including `Date Picker — Instruction Pack`.
+- **Iconography.** Use icons from `FINALISED ICONS`. Place the published `Icons/Black/…` components. Skip frames marked ignore, archive, or notes.
+- **Components.** Search this library for composed UI such as `Navigation Header`, `Webview Header`, `Webview Footer`, `Modal`, `base card`, `Context panel`, and table items. Use the published set that matches the control. Read the Instruction Pack on the page before you place it.
+
+If Buttons, Inputs & Selections, and Components all contain a similar control, use the library named for that control above.
+
+## Product References
+
+Product References shows the intended look of a product. It is not a component library. Do not trace screenshots or restyle Runway components to imitate a one-off screen.
+
+1. Open every page in the file.
+2. For a B2C brief, follow the `B2C` page. Match the product section: Changi App, CA.com, iShopChangi web, or WeChat Mini Programme.
+3. For a B2B brief, follow the B2B page. If that page is not in the file, stop and ask for it.
+4. Use the screenshots to judge density, hierarchy, and which Runway components the product already uses.
+5. Build every element from the five Runway libraries.
+
+## Screens and flows
+
+1. State the user goal, the audience (B2B or B2C), and the product.
+2. List each step. Map each step to Runway components and variables before you draw.
+3. Make one frame per step. Use the same type styles, colour variables, spacing, radius, and components on every frame.
+4. Show a state only when that library publishes the variant, or the Instruction Pack defines it.
+5. Check the finished flow against the Instruction Packs and the matching Product References page.
+
+## Gaps
+
+If a screen needs something Runway does not publish:
+
+- Say what is missing.
+- Use the closest Runway component and Foundational Library variables.
+- Describe anything you added.
+
+Do not invent a token, text style, or component and present it as part of Runway.
 
 ## Final review
 
-Before completing a task, verify:
+Correct the design before you finish if any of these fail:
 
-* Existing components were reused where appropriate.
-* Design-system variables and styles were used where available.
-* Layout and spacing follow the guidelines.
-* Typography follows the guidelines.
-* Colors follow the guidelines.
-* Component variants and states are correct.
-* Interaction patterns follow the guidelines.
-* Accessibility requirements are satisfied.
-* No unnecessary one-off components or styles were introduced.
-
-If you find violations, correct them before finishing.
+- The matching Product References page was read, and the screen fits that audience and product.
+- Instruction Packs for the components in this flow were read.
+- Text uses Foundational Library styles and `Font/*` variables. Family is Lato.
+- Colour, spacing, and radius use Foundational Library variables and styles.
+- Buttons, inputs, icons, and composed UI are linked instances from the library that owns them.
+- `Buttons/CA/*` appears only on Changi App surfaces.
+- Every step uses the same Runway assets.
+- Accessibility rules in the Instruction Packs are met.
+- Anything Runway does not cover is called out as a gap.
