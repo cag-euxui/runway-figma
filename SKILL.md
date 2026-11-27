@@ -19,7 +19,7 @@ Use this skill when creating, editing, or reviewing designs using our libraries.
 - Use these libraries: ➗ Components, 🍎 Foundational Library, 👻 Iconography, 📃 Templates, 📥 Inputs & Selections, and 🔵 Buttons.
 - Ensure the required libraries are enabled for Agent.
 - Retrieve and read the Instruction Pack in each relevant library before designing. Follow its component, layout, typography, colour, spacing, accessibility, and state guidance.
-- Do not assume component search results include the Instruction Pack text. Follow the source-access procedure below before asking for links. If a required pack remains inaccessible, request only its missing source link or contents before proceeding with work that depends on it.
+- Do not assume component search results include the Instruction Pack text. Use the saved source-library links and the source-reading procedure below. Do not ask the user to resupply library links, individual pack links, or pasted pack contents.
 - Use linked library components, styles, and variables rather than hand-built lookalikes or arbitrary values.
 
 ## Instruction Pack source access
@@ -34,14 +34,14 @@ Use these source links as entry points to their entire libraries, not as restric
 - 📥 Inputs & Selections: https://www.figma.com/design/n9B5TReshJqpNLrR95HcBt?node-id=2077-6248
 - 📃 Templates: https://www.figma.com/design/QMeSo8AQyiU1rWnLBvj4bt?node-id=45-5030
 
-Before asking for another link:
+Source-reading procedure:
 1. Open the relevant source library read-only and identify the relevant pages.
 2. Search relevant pages for Instruction Packs by both layer names and text content. A pack may be inside a generically named frame or section.
 3. Read the complete applicable pack, including its tables, application rules, accessibility guidance, and agent notes. Do not stop at the header.
-4. Use the linked page as a starting point. Look on other relevant pages in the same library when needed; do not request a separate link for each pack.
+4. Use the linked page as a starting point. Look on other relevant pages in the same library when needed. Do not ask the user to resupply library links, individual pack links, or pasted pack contents.
 5. Read foundational guidance applicable to the task, plus guidance for every component family being used. Colour primitives do not replace semantic-colour and theme guidance.
 6. Treat component discovery and Instruction Pack reading as separate requirements. Published assets do not guarantee access to nearby documentation.
-7. If guidance still cannot be located or read, explain the specific missing source or pack and ask only for that missing link or content. Do not ask for all library documentation.
+7. If guidance cannot be located or read, report the specific gap and continue only with work supported by accessible guidance. Leave dependent work blocked rather than inventing rules or claiming compliance.
 8. Do not claim a pack was read or compliance was checked unless its contents were actually retrieved.
 
 ## Figma design system
@@ -62,6 +62,15 @@ For every UI task:
 6. Check the completed design against the guidelines before finishing.
 
 For review-only requests, inspect and report findings without applying design changes unless requested.
+
+## B2C discovery — inviting, not formal
+- For B2C onboarding, browsing, and discovery, default to a warm, welcoming, benefit-led experience rather than a formal directory or operational dashboard.
+- Use friendly, concise language that invites exploration. Pair expressive headings with clear descriptions and recognisable action labels; never make users guess what an entry does.
+- Create a purposeful visual hierarchy: feature the most useful entry, group related options, and vary emphasis using approved patterns. Do not default to a stack of identical bordered cards when the content would benefit from a more inviting composition.
+- Where helpful, use suitable imagery, approved feature illustrations, and documented library gradients to support discovery—not as decoration that competes with navigation.
+- Match the degree of playfulness to the context. Keep wayfinding, boarding, safety, payments, errors, eligibility, prices, and terms direct, calm, accurate, and easy to find.
+- “Less formal” does not mean childish, cluttered, or gamified. Do not add forced humour, emojis, invented offers, or unnecessary interactions.
+- Continue following all Instruction Packs, accessibility requirements, approved icon and button rules, and token bindings. This direction does not authorise new design-system standards or unapproved asset substitutions.
 
 ## Icons — mandatory
 - Always use our icon components from 👻 Iconography.
@@ -84,7 +93,7 @@ For review-only requests, inspect and report findings without applying design ch
 - Clearly identify the gap and explain any new pattern or component introduced, including why an existing equivalent was unsuitable.
 - Do not present a task-specific solution as an approved design-system standard.
 - Missing access to an Instruction Pack is not evidence that no guideline exists. Follow the access requirement above.
-- If a gap prevents compliance with a mandatory rule, request the approved asset or clarification instead of bypassing the rule.
+- If a gap prevents compliance with a mandatory rule, request the approved asset or clarification instead of bypassing the rule. For inaccessible Instruction Packs, follow the source-reading procedure above without requesting links or pasted contents.
 
 ## Check before finishing
 - Confirm the applicable Instruction Packs were read.
