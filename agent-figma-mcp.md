@@ -69,6 +69,15 @@ When a Figma library is connected:
 - Limit visibility changes to the designs being created or edited; do not change unrelated designs or global viewing preferences.
 - Before finishing, confirm that the layout still follows the grid guidance and that its grid overlays are hidden.
 
+## Flexible containers and wrapping text — default
+- Build screens with flexible Auto Layout containers rather than manually positioned, fixed-size content blocks.
+- Use Fill container for content that should adapt to available width, Hug contents for content-driven heights, and documented maximum widths for readable content.
+- Make text wrap within its container and let its height grow. Avoid fixed text heights that clip content; truncate only when explicitly requested or required by the component guidelines.
+- Reflow multi-column sections into wrapped rows or vertical stacks at the documented breakpoints.
+- Preserve library instances and use their supported responsive variants and properties. Do not detach components or modify instance sub-layer geometry to force responsiveness.
+- Check the intended screen widths for overflow, clipping, collisions, and complete content. Do not claim automatic breakpoint switching when only separate breakpoint designs are provided.
+- Use fixed dimensions only where appropriate, such as icons, approved controls, and intentionally constrained media, while preserving documented sizing and aspect ratios.
+
 ## Applying the guidelines
 For every UI task:
 1. Understand the requested user flow and purpose, including the use-case classification needed for button selection.
@@ -129,15 +138,15 @@ For review-only requests, inspect and report findings without applying design ch
 
 ## Figma MCP
 
-Use this section only when Figma is connected with the Figma MCP. It is how an agent outside Figma Agent performs the rules above. It does not add a library, a token, or a pattern.
+Use this section only when Figma is connected with the Figma MCP. It says which tool performs the rules above. It does not restate those rules.
 
-Build in the file the user gives you. Read libraries read-only. Do not add screens to a library file.
-
-The links in this skill are the saved sources. Do not ask the user to resupply them.
+Build in the file the user gives you. Read libraries read-only.
 
 ### Session and file keys
 
 Call `create_session` once, on the file you are editing, before the first read. If you are only reading libraries, start the session on 🍎 Foundational Library. Reuse the returned `sessionId` on every later file tool, including calls whose `fileKey` is different.
+
+The source links above map to these keys. Convert a URL `node-id` by replacing `-` with `:`. Pass only these library keys to `includeLibraryKeys`.
 
 | Library | File key | Entry node | Library key for search |
 | --- | --- | --- | --- |
@@ -147,56 +156,21 @@ Call `create_session` once, on the file you are editing, before the first read. 
 | 🔵 Buttons | `lfckSVpKS5I60UU5457r9B` | `1500:1566` | `lk-3122c92e2eb4a00a031f70d1d1b7e057b66299a1818b1a8fe300a4edf62c0bd2a495bdbbd19126b0193bcc1eb6b6cf63ddafec5a6622eafbb31bcafbc269ef6d` |
 | 📥 Inputs & Selections | `n9B5TReshJqpNLrR95HcBt` | `2077:6248` | `lk-70e5c3aad136fc5d85ee868de3e2e085704c38c9f4192a8c926f250573f37c7f45556e9a0a8b82fd8006d8c9b43198d81432a9db853d515abaa6f07a1350bbf4` |
 | 📃 Templates | `QMeSo8AQyiU1rWnLBvj4bt` | `45:5030` | `lk-6fe79467812de1d86f1bfeba6102a972553509f66992c032a36536b67ff337be097689cf9db4b81d7bed11337a1736f75578c4284dd0071b2a63dba4c16b7632` |
-| Product references | `0Oa926CCRsE4LigsgNxm1D` | `68:2` | None. Do not search this file for components, styles, or variables. |
+| Product references | `0Oa926CCRsE4LigsgNxm1D` | `68:2` | None. Do not search this file for assets. |
 
-Convert a URL `node-id` by replacing `-` with `:`. The entry node is only where reading starts. The library key is the whole published library.
+Apply the exclusion rules above to `get_libraries`, `get_metadata`, `search_design_system`, and `use_figma` results.
 
-Approved searches use only the six library keys above. Leave out every other library that a file happens to subscribe, including Material 3, iOS and iPadOS, ⚙️ Runway Components, Runway B2B (WIP), and anything whose name matches Archive, Archived, Do not use, or Playground.
+### Tools for the source-reading procedure
 
-### Exclusions while using MCP
+`search_design_system` does not return Instruction Pack text. Follow the source-reading procedure above with these tools:
 
-Treat a library, page, section, frame, component, style, variable, or Instruction Pack as excluded when its name matches `archive`, `archived`, `do not use`, or `playground`, ignoring case and treating spaces, hyphens, and underscores as the same kind of separator. Skip divider pages and layers whose names say ignore.
+1. Load the `figma-use` skill, then call `use_figma` read-only on that library `fileKey`. Use it to list pages, start at the entry node, and retrieve each applicable pack’s full text.
+2. When that text is incomplete, load `figma-design-to-code` and call `get_design_context` on the pack node. Use the returned wording as the guideline.
+3. After the applicable packs are read, call `search_design_system` with `includeLibraryKeys` set to the one owning library. Pass `queries` as objects, each with `entity` of `component`, `variable`, or `style` and one `query` string.
+4. An empty result from `figma.variables.getLocalVariableCollectionsAsync()` only means the working file has no local variables. Search 🍎 Foundational Library before deciding a token is missing.
 
-Apply that filter to `get_libraries`, `get_metadata`, `search_design_system`, and any nodes returned from `use_figma`. An excluded parent excludes everything inside it. Do not import those results and do not ask for those libraries to be enabled.
+### Tools for references, grids, and review
 
-### Read Instruction Packs
-
-`search_design_system` returns published assets. It does not return Instruction Pack text. Read packs before you place assets.
-
-For each library this task needs, plus 🍎 Foundational Library:
-
-1. Load the `figma-use` skill, then call `use_figma` on that library `fileKey` in read-only mode. List pages. Drop excluded pages. Start at the entry node, then check the other remaining pages.
-2. Find Instruction Packs by layer name and by text. A pack may sit inside a frame or section that is not named Instruction Pack. Return each pack’s node id and its full text, in reading order, including tables, application rules, accessibility guidance, and agent notes.
-3. When that text is incomplete, load `figma-design-to-code` and call `get_design_context` on the pack node. Use the returned wording as the guideline. Do not turn the pack into a new component.
-4. Read the Grid Layout Instruction Pack before laying out a screen. Read the pack for every component family you will use. Read semantic-colour and theme guidance; do not stop at colour primitives.
-5. If a pack cannot be retrieved, name the library and the missing pack. Continue only where other retrieved guidance is sufficient. Leave the dependent work blocked. Do not claim the pack was read.
-
-### Published components, styles, and variables
-
-After the relevant packs are read, search the published libraries. This step does not replace pack reading.
-
-- Call `search_design_system` with `includeLibraryKeys` set to the one library that owns the asset. Pass `queries` as objects, each with `entity` of `component`, `variable`, or `style` and one `query` string. Search assets this screen already needs.
-- Drop excluded results. Also skip private building blocks whose names start with `_` or contain `Local`, unless the retrieved Instruction Pack explicitly tells you to use that asset.
-- Import the published component by its key and set its published properties and variants. Keep the instance linked.
-- Bind colour, type, spacing, radius, and effects to published variables and styles from 🍎 Foundational Library, or to the semantic tokens named in the Instruction Pack.
-- An empty result from `figma.variables.getLocalVariableCollectionsAsync()` only means the working file has no local variables. Search 🍎 Foundational Library before deciding a token is missing.
-- Icons come from 👻 Iconography. Buttons come from 🔵 Buttons, using the use-case rules in this skill. Fields, checkbox, radio, date, time, and dropdown come from 📥 Inputs & Selections. Composed UI comes from ➗ Components. Page-level structures come from 📃 Templates when that library publishes them.
-
-### Product references
-
-Inspect samples visually. Call `get_metadata` on `0Oa926CCRsE4LigsgNxm1D` node `68:2`, then `get_screenshot` on only the section that matches the product:
-
-- Changi App when the brief is Changi App
-- CA.com when the brief is CA.com
-- iSC or iShopChangi only when the user names iSC or iShopChangi
-- MP, Mini Programme, or WeChat Mini Programme only when the user names one of those
-
-Skip the iSC and MP samples for a generic B2C, shopping, discount, or discovery request. Do not import components, styles, or variables from this file, and do not copy sample prices, offers, or branding into an unrelated product.
-
-### Grid overlays
-
-Follow the retrieved Grid Layout Instruction Pack for breakpoints, columns, spans, margins, gutters, and container widths. Keep the library grid style and its token bindings on the frames you create. Hide the layout-grid overlay on those frames only. Do not delete the grid, change its measurements, draw grid lines, or change grids on frames you were not asked to edit. Show overlays only when the user asks for a grid view.
-
-### Review
-
-For a review, read the applicable packs and compare the selection with published components, styles, and variables. Report findings. Do not change the file unless the user asks for a change.
+- Product samples: call `get_metadata` on file `0Oa926CCRsE4LigsgNxm1D`, node `68:2`, then `get_screenshot` on only the section the product-reference rules select.
+- Grid overlays: on frames you created or edited, hide the layout-grid overlay without removing the grid or its token bindings.
+- Review-only requests: use the same read tools, then report findings. Do not edit the file.
