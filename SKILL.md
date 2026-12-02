@@ -44,6 +44,15 @@ Source-reading procedure:
 7. If guidance cannot be located or read, report the specific gap and continue only with work supported by accessible guidance. Leave dependent work blocked rather than inventing rules or claiming compliance.
 8. Do not claim a pack was read or compliance was checked unless its contents were actually retrieved.
 
+## Product style references
+- Reference source: https://www.figma.com/design/0Oa926CCRsE4LigsgNxm1D?node-id=68-2
+- Use these samples to understand composition, hierarchy, imagery, content tone, and discovery patterns. Inspect the relevant samples visually before applying their style.
+- Match the reference to the requested product: Changi App examples for Changi App experiences; CA.com examples for CA.com experiences. Do not mix product branding by default.
+- Use iSC examples only when the user explicitly mentions iSC or iShopChangi for the task. Use MP examples only when the user explicitly mentions MP, Mini Programme, or WeChat Mini Programme for the task.
+- Otherwise, skip the iSC + MP reference group. Generic requests for B2C, shopping, discounts, or discovery do not activate these references.
+- Read only the applicable product examples. Samples are visual references, not replacements for current Instruction Packs, linked components, styles, variables, or accessibility rules.
+- Do not copy outdated assets, sample content, prices, offers, or product-specific branding into unrelated designs. All existing source exclusions still apply.
+
 ## Figma design system
 When a Figma library is connected:
 1. Inspect available components, component properties, variants, variables, styles, and patterns before creating new elements.
@@ -51,6 +60,23 @@ When a Figma library is connected:
 3. Use existing variables and styles for colour, typography, spacing, radius, effects, and other tokens whenever available.
 4. Respect component properties and variants rather than detaching components or applying ad hoc manual overrides.
 5. Do not introduce new visual patterns when an equivalent pattern already exists in the design system.
+
+## Grid alignment and visibility
+- Follow the applicable Grid Layout Instruction Pack, including breakpoints, column counts, column spans, margins, gutters, and container widths.
+- Keep layout-grid overlays hidden by default in finished designs and presentation views. Show them only when the user explicitly requests a grid view.
+- Hide the grid overlay; do not delete the grid, change its measurements, or alter the design’s alignment merely to hide it. Preserve applicable library grid styles and token bindings wherever supported.
+- Do not draw visible grid lines or grid-colour rectangles as part of the UI.
+- Limit visibility changes to the designs being created or edited; do not change unrelated designs or global viewing preferences.
+- Before finishing, confirm that the layout still follows the grid guidance and that its grid overlays are hidden.
+
+## Flexible containers and wrapping text — default
+- Build screens with flexible Auto Layout containers rather than manually positioned, fixed-size content blocks.
+- Use Fill container for content that should adapt to available width, Hug contents for content-driven heights, and documented maximum widths for readable content.
+- Make text wrap within its container and let its height grow. Avoid fixed text heights that clip content; truncate only when explicitly requested or required by the component guidelines.
+- Reflow multi-column sections into wrapped rows or vertical stacks at the documented breakpoints.
+- Preserve library instances and use their supported responsive variants and properties. Do not detach components or modify instance sub-layer geometry to force responsiveness.
+- Check the intended screen widths for overflow, clipping, collisions, and complete content. Do not claim automatic breakpoint switching when only separate breakpoint designs are provided.
+- Use fixed dimensions only where appropriate, such as icons, approved controls, and intentionally constrained media, while preserving documented sizing and aspect ratios.
 
 ## Applying the guidelines
 For every UI task:
