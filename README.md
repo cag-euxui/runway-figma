@@ -1,1 +1,2 @@
-Used for figma and agents using Figma MCP
+Skill.md - Used for figma agent
+Agents using Figma MCP - Used for Cursors, Claude, Lovable etc.
