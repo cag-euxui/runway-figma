@@ -1,3 +1,2 @@
-follow-design-language - Used for figma agent \
-follow-dls-figma-mcp - Agents using Figma MCP (for Cursors, Claude, Lovable etc) \
+follow-design-language - Used for agent to follow our DLS
 create-runway-icon - Used to create icons using our DLS guidelines
